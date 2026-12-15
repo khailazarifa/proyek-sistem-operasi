@@ -1,0 +1,10 @@
+
+cat > hasil.csv << 'EOF'
+percobaan,batas,hitungan_5_detik,memori_max_mb,exit_code,oom_killed,keterangan
+ps_host,none,0,0,0,false,27 proses di host
+ps_container,none,0,0,0,false,1 proses PID 1 di container
+cpus_1,cpus=1,17676051,400,0,false,selesai dalam 5 detik
+cpus_0.5,cpus=0.5,17676051,400,0,false,selesai - tidak turun signifikan di mesin ini
+memory_128m,memory=128m,36295894,120,137,true,OOMKilled di 120 MB
+ollama_run,none,0,397,0,false,qwen2.5:0.5b menjawab: I am Qwen created by Alibaba Cloud
+ollama_persistensi,stop+start,0,397,0,false,model tetap ada setelah restart - volume bekerja
